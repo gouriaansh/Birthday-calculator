@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Birthday App</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      margin-top: 60px;
+    }
+
+    h1 {
+      font-size: 40px;
+    }
+
+    input {
+      padding: 12px;
+      margin: 10px;
+      width: 220px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      padding: 12px 25px;
+      margin-top: 10px;
+      background: #ff4b2b;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff1e00;
+      transform: scale(1.05);
+    }
+
+    #output {
+      margin-top: 20px;
+      font-size: 20px;
+      white-space: pre-line;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 15px;
+      display: inline-block;
+      backdrop-filter: blur(10px);
+    }
+
+    .job-section {
+      margin-top: 80px;
+      background: white;
+      color: black;
+      padding: 30px;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .job-section input {
+      border: 1px solid gray;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+    <h1>🎉 Birthday Generator</h1>
+
+    <input id="name" placeholder="Enter Name"><br>
+    <input id="age" type="number" placeholder="Enter Age"><br>
+
+    <button onclick="generate()">Generate Message</button>
+
+    <p id="output"></p>
+  </div>
+</div>
+
+<!-- Job Application Section -->
+<div class="job-section">
+  <h2>💼 Job Application Form</h2>
+
+  <input placeholder="Your Name"><br>
+  <input placeholder="Your Skills"><br>
+  <input placeholder="Expected Salary"><br>
+
+  <button onclick="apply()">Apply Now</button>
+
+  <p id="jobOutput"></p>
+</div>
+
+<script>
+function happybirthday(name, age) {
+  return `Kaisa ha ${name}
+${age} saal ke berozgar madarchod
+Ja re bhadwe kaam pe ja`;
+}
+
+function generate() {
+  let name = document.getElementById("name").value;
+  let age = document.getElementById("age").value;
+
+  let result = happybirthday(name, age);
+  document.getElementById("output").innerText = result;
+}
+
+function apply() {
+  document.getElementById("jobOutput").innerText =
+  "Application submitted 😂 HR will never call you";
+}
+</script>
+
+</body>
+</html>
